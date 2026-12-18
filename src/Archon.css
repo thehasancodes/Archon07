@@ -68,7 +68,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .nhandle:hover .hbar b{background:var(--acc)}
 
 /* header */
-.top{position:absolute;left:0;right:0;top:0;height:var(--head);z-index:20;padding:20px var(--pr) 0 var(--nl);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.top{position:absolute;left:0;right:0;top:0;height:var(--head);z-index:20;padding:20px var(--pr) 0 var(--nl);display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 8px 18px color-mix(in srgb,var(--bg) 72%,transparent);transition:background .4s,border-color .4s,box-shadow .4s}
 .top > *{pointer-events:auto}
 .top-l,.top-r{display:flex;align-items:center;gap:22px}
 .logo{display:flex;align-items:center;font-stretch:125%;font-weight:800;font-size:16px;letter-spacing:-.01em;white-space:nowrap}
