@@ -193,7 +193,7 @@ function dotAvatar(cv,seed,color){
   draw();return draw;
 }
 const avDraw=[];
-$('#members').innerHTML=D.members.map((m,i)=>`<article class="mem rv" data-id="${m.id}" tabindex="0">
+$('#members').innerHTML=D.members.map((m,i)=>`<article class="mem member-card rv" data-id="${m.id}" style="--member-color:${m.color}" tabindex="0">
   <div class="mem-top"><span class="mono mem-id">NODE-0${i+1}</span><span class="mono mem-status"><i class="live"></i>ONLINE</span></div>
   <div class="avatar">${m.image?`<img class="member-photo" src="${m.image}" alt="${m.name}" onerror="this.hidden=true;this.nextElementSibling.style.display='block'">`:''}<canvas${m.image?' style="display:none"':''}></canvas><span class="ini">${m.ini} // ${m.id.toUpperCase()}-0${i+1}</span></div>
   <div><h3>${m.name}</h3><div class="mono role">${m.role}</div></div>

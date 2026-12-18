@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import './Archon.css'
+import './MemberCard.css'
 
 function App() {
   useEffect(() => {

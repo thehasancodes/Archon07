@@ -1,11 +1,14 @@
 :root{
-  --acc:#1AD4FF;
+  /*Here we can change the accent color*/
+  --acc:#8de61a;
   --f-disp:'Archivo',system-ui,sans-serif; --f-mono:'JetBrains Mono',ui-monospace,monospace;
   --bz:14px; --rad:20px; --head:84px; --nl:92px; --pr:clamp(20px,2.6vw,40px);
 }
+
 [data-theme=light]{--bg:#dededb;--bg2:#d2d2ce;--panel:#e6e6e3;--ink:#1a1a19;--mut:#6a6a66;--line:rgba(26,26,25,.13);--line2:rgba(26,26,25,.3);--grid:rgba(26,26,25,.055);--bzc:#121212;--dark:#1a1a19;--dark-ink:#f1f1ee}
 [data-theme=dark]{--bg:#481016;--bg2:#1b1b1b;--panel:#181818;--ink:#ecece8;--mut:#8a8a85;--line:rgba(236,236,232,.1);--line2:rgba(236,236,232,.26);--grid:rgba(236,236,232,.04);--bzc:#000;--dark:#ecece8;--dark-ink:#111}
 *{box-sizing:border-box;margin:0;padding:0}
+
 html,body{height:100%;overflow:hidden}
 body{background:var(--bzc);color:var(--ink);font-family:var(--f-disp);-webkit-font-smoothing:antialiased;transition:background .4s}
 a{color:inherit;text-decoration:none}
@@ -111,7 +114,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 /* ---------- HOME ---------- */
 #field{position:absolute;inset:0;width:100%;height:100%;display:block}
 .track{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.track rect{fill:none;stroke:var(--acc);stroke-width:1;opacity:.75}
+.track rect{fill:none;stroke:#356212;stroke-width:1;opacity:.75}
 .track line{stroke:var(--ink);stroke-width:.8;opacity:.55}
 .track text{font:10px var(--f-mono);fill:var(--ink);opacity:.8}
 #home .scroller{z-index:2;pointer-events:none}
