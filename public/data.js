@@ -41,7 +41,7 @@ window.U04 = {
       ini: "JM",
       color: "#9e1322",
       role: "Full-Stack Lead",
-      image: "/images/mehedi.jpg",
+      image: "/images/juneven.png",
       links: {
         github: "https://github.com/your-username",
         linkedin: "https://linkedin.com/in/your-username",
@@ -61,7 +61,7 @@ window.U04 = {
       ini: "KB",
       color: "#af1faf",
       role: "Backend & Cloud",
-      image: "/images/kapil.jpg",
+      image: "/images/kapil.jpeg",
       links: {
         github: "https://github.com/your-username",
         linkedin: "https://linkedin.com/in/your-username",
@@ -81,7 +81,7 @@ window.U04 = {
       ini: "SP",
       color: "#7a8beb",
       role: "Mobile & AI",
-      image: "/images/sourav.jpg",
+      image: "/images/sourav.png",
       links: {
         github: "https://github.com/your-username",
         linkedin: "https://linkedin.com/in/your-username",

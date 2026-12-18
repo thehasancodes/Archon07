@@ -36,13 +36,23 @@
 }
 
 .member-card:hover {
-  transform: translateY(-9px) scale(1.025);
+  transform: translateY(-4px) scale(1.008);
 }
 
 /* Photo area and photo highlight */
 .member-card .avatar {
   border-color: var(--line2);
   transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.member-card .member-photo {
+  object-position: 50% 22%;
+  transform-origin: 50% 22%;
+}
+
+.member-card[data-id="sou"] .member-photo {
+  object-position: 50% 14%;
+  transform-origin: 50% 14%;
 }
 
 .member-card .avatar::after {
@@ -71,7 +81,7 @@
 
 .member-card:hover .member-photo,
 .member-card:hover .avatar canvas {
-  transform: scale(1.07);
+  transform: scale(1.035);
   filter: saturate(1.2) contrast(1.05);
 }
 
@@ -129,7 +139,7 @@
   }
 
   .member-card:hover {
-    transform: translateY(-5px) scale(1.012);
+    transform: translateY(-3px) scale(1.006);
   }
 }
 
