@@ -46,7 +46,7 @@ window.U04 = {
       links: {
         github: "https://github.com/maestroJoe",
         linkedin: "https://www.linkedin.com/in/junevenson-mark-kharkongor-09752832a/",
-        website: "",
+        website: "https://your-site.com",
       },
       bio: "Backend developer building reliable systems, robust APIs, and intelligent AI-powered solutions. Focused on clean code, smart engineering, and getting things done.",
       stack: ["ML", "BACKEND", "DATABASE"],
@@ -67,7 +67,7 @@ window.U04 = {
       links: {
         github: "https://github.com/KapilBoro",
         linkedin: "https://linkedin.com/in/kapil-boro-36b3ab436/",
-        website: "",
+        website: "https://your-site.com",
       },
       bio: "Transforms designs and ideas into responsive, interactive web experiences, building intuitive interfaces with clean, modern frontend code",
       stack: ["WEB DEVELOPMENT", "VITE", "Figma", "Optimization"],
@@ -88,7 +88,7 @@ window.U04 = {
       links: {
         github: "https://github.com/Isouravcodes",
         linkedin: "https://linkedin.com/in/sourav-pratim-kashyap/",
-        website: "",
+        website: "https://your-site.com",
       },
       bio: "Building modern digital experiences with React, React Native, and Three.js.",
       stack: ["APP DEVELOPMENT", "REACT FRONTEND", "THREE.JS", "UI/UX"],
