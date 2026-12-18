@@ -3,6 +3,7 @@
 window.U04 = {
   site: {
     email: "demo@archon07.dev",
+    orbitColors: ["#ff8a00", "#00c2ff", "#7c3aed", "#18b67a"],
     status: "TAKING PROJECTS",
     location: "INDIA // REMOTE",
     response: "< 24 H",

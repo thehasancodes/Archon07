@@ -2,6 +2,8 @@ import * as THREE from 'three';
 const D = window.U04;
 const css = n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const byId = Object.fromEntries(D.members.map(m=>[m.id,m]));
+// The four skills-page orbit colors follow the first four member colors in data.js.
+const orbitColors = D.site?.orbitColors || D.members.slice(0,4).map(m=>m.color);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function dotTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#fff';x.beginPath();x.arc(32,32,28,0,7);x.fill();const t=new THREE.CanvasTexture(c);return t}
@@ -31,8 +33,8 @@ function pointsMat(size,opacity){return new THREE.PointsMaterial({size,map:TEX,t
   const N=D.skills.length,nodePos=fib(N,1.62);
   const nodeGeo=new THREE.BufferGeometry().setFromPoints(nodePos);
   const nodeCols=new Float32Array(N*3);nodeGeo.setAttribute('color',new THREE.BufferAttribute(nodeCols,3));
-  const nodeMat=new THREE.PointsMaterial({size:.11,map:TEX,transparent:true,vertexColors:true,depthWrite:false,alphaTest:.05});
-  spin.add(new THREE.Points(nodeGeo,nodeMat));
+  const nodeMat=new THREE.PointsMaterial({size:5,map:TEX,transparent:true,opacity:1,vertexColors:true,sizeAttenuation:false,depthTest:false,depthWrite:false,alphaTest:.02});
+  const skillPoints=new THREE.Points(nodeGeo,nodeMat);skillPoints.renderOrder=3;spin.add(skillPoints);
   // connection lines between nodes sharing a member
   const lineGeo=new THREE.BufferGeometry(),lineMat=new THREE.LineBasicMaterial({transparent:true,opacity:.35});spin.add(new THREE.LineSegments(lineGeo,lineMat));
 
@@ -52,7 +54,7 @@ function pointsMat(size,opacity){return new THREE.PointsMaterial({size,map:TEX,t
   function paint(){
     const ink=new THREE.Color(css('--ink')),acc=new THREE.Color(css('--acc'));
     sMat.color=ink;latMat.color=ink;lineMat.color=sel==='all'?ink:new THREE.Color(byId[sel].color);
-    rings.forEach(r=>{r.m.color=r.isAcc?acc:ink;r.sat.material.color=r.isAcc?acc:ink});
+    rings.forEach((r,i)=>{const orbitColor=new THREE.Color(orbitColors[i%orbitColors.length]||acc);r.m.color=orbitColor;r.sat.material.color=orbitColor});
     const seg=[];
     D.skills.forEach((s,i)=>{const on=sel==='all'||s[2].includes(sel);const c=new THREE.Color(byId[s[2][0]].color);const cc=sel==='all'?c:(on?new THREE.Color(byId[sel].color):ink.clone().multiplyScalar(.5));
       nodeCols.set([cc.r,cc.g,cc.b],i*3);labels[i].style.setProperty('--c',byId[sel==='all'?s[2][0]:sel].color);
@@ -84,11 +86,14 @@ function pointsMat(size,opacity){return new THREE.PointsMaterial({size,map:TEX,t
     if(!reduce){spin.rotation.y+=vx;world.rotation.x=Math.max(-.6,Math.min(1,world.rotation.x+vy*.3))}
     rings.forEach(r=>{if(!reduce)r.g.rotation.y+=r.sp*(drag?2:1)});
     renderer.render(scene,cam);
+    world.updateMatrixWorld(true);cam.updateMatrixWorld(true);
     const w=wrap.clientWidth,h=wrap.clientHeight;
-    nodePos.forEach((p,i)=>{wp.copy(p).multiplyScalar(1.0);spin.localToWorld(v3.copy(wp));
-      const front=v3.clone().normalize().dot(camDir.copy(cam.position).normalize());
-      v3.project(cam);const x=(v3.x*.5+.5)*w,y=(-v3.y*.5+.5)*h;const el=labels[i];
-      el.style.transform=`translate(${x+8}px,${y-10}px)`;if(!el.classList.contains('dim'))el.style.opacity=front>-.05?Math.min(1,.35+front):0;el.style.zIndex=front>0?2:1});
+    nodePos.forEach((p,i)=>{
+      const worldPos=v3.copy(p).applyMatrix4(spin.matrixWorld),front=worldPos.clone().normalize().dot(camDir.copy(cam.position).normalize());
+      const projected=worldPos.clone().project(cam),x=(projected.x*.5+.5)*w,y=(-projected.y*.5+.5)*h,el=labels[i];
+      if(Number.isFinite(x)&&Number.isFinite(y))el.style.transform=`translate(${x+8}px,${y-10}px)`;
+      if(!el.classList.contains('dim'))el.style.opacity=1;el.style.zIndex=front>0?3:2;
+    });
   }
 })();
 
