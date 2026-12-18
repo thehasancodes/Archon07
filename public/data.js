@@ -18,7 +18,7 @@ window.U04 = {
       id: "meh",
       name: "Mehedi",
       ini: "MH",
-      color: "#ff4f12",
+      color: "#18b67a",
       role: "Tech Lead - AI Integration",
       image: "/images/mehedi.jpg",
       email: "leader@example.com",
@@ -39,7 +39,7 @@ window.U04 = {
       id: "jun",
       name: "Junevenson",
       ini: "JM",
-      color: "#e80000",
+      color: "#9e1322",
       role: "Full-Stack Lead",
       image: "/images/mehedi.jpg",
       links: {
@@ -59,7 +59,7 @@ window.U04 = {
       id: "kap",
       name: "Kapil",
       ini: "KB",
-      color: "#18b67a",
+      color: "#af1faf",
       role: "Backend & Cloud",
       image: "/images/kapil.jpg",
       links: {
@@ -79,7 +79,7 @@ window.U04 = {
       id: "sou",
       name: "Sourav",
       ini: "SP",
-      color: "#c9a400",
+      color: "#7a8beb",
       role: "Mobile & AI",
       image: "/images/sourav.jpg",
       links: {
