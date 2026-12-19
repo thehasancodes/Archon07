@@ -122,10 +122,27 @@ const scr=()=>panels[cur].querySelector('.scroller');
 const atBot=()=>{const s=scr();return s.scrollTop+s.clientHeight>=s.scrollHeight-2};
 const atTop=()=>scr().scrollTop<=1;
 const settled=()=>performance.now()-lastScroll>260;
+const projectGrid=$('#pgrid'),projectIndex=panels.findIndex(p=>p.id==='projects');
+projectGrid.addEventListener('scroll',()=>lastScroll=performance.now(),{passive:true});
 
 screen.addEventListener('wheel',e=>{
   if(Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
   if(busy){e.preventDefault();return}
+  if(cur===projectIndex&&projectGrid.contains(e.target)){
+    const direction=Math.sign(e.deltaY);
+    if(!direction||Math.abs(e.deltaY)<=2){e.preventDefault();return}
+    const canScroll=direction>0
+      ?projectGrid.scrollTop+projectGrid.clientHeight<projectGrid.scrollHeight-2
+      :projectGrid.scrollTop>1;
+    if(canScroll)return;
+    const sectionScroller=scr();
+    e.preventDefault();
+    const maxScroll=Math.max(0,sectionScroller.scrollHeight-sectionScroller.clientHeight);
+    const nextScroll=Math.max(0,Math.min(maxScroll,sectionScroller.scrollTop+e.deltaY));
+    if(nextScroll!==sectionScroller.scrollTop){sectionScroller.scrollTop=nextScroll;return}
+    if(settled())go(cur+direction);
+    return;
+  }
   if(e.deltaY>2&&atBot()&&settled()){e.preventDefault();go(cur+1)}
   else if(e.deltaY<-2&&atTop()&&settled()){e.preventDefault();go(cur-1)}
 },{passive:false});
@@ -223,6 +240,20 @@ fl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)selectMe
 selectMember('all');
 
 /* ---------- projects ---------- */
+const youtubeId=url=>{
+  try{
+    const parsed=new URL(url);
+    return parsed.hostname==='youtu.be'?parsed.pathname.slice(1).split('/')[0]:parsed.searchParams.get('v')||parsed.pathname.match(/\/(?:embed|shorts)\/([^/?]+)/)?.[1]||'';
+  }catch{return ''}
+};
+const youtubeEmbed=(url,autoplay=false)=>{
+  const id=youtubeId(url);
+  return id?`https://www.youtube-nocookie.com/embed/${id}?autoplay=${autoplay?1:0}&mute=${autoplay?1:0}&playsinline=1&rel=0`:'';
+};
+const projectThumbnail=(p,i)=>{
+  const id=youtubeId(p.video);
+  return id?`<img class="project-thumb" src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy">`:art(p.art,i*311+7);
+};
 function art(kind,seed){
   let s='',r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
   if(kind==='bars'){for(let i=0;i<22;i++){const h=15+rnd()*80;s+=`<rect x="${i*4.5+1}" y="${100-h}" width="2.4" height="${h}" fill="${i%5===3?'var(--acc)':'currentColor'}"/>`}}
@@ -236,9 +267,26 @@ function art(kind,seed){
 const who=ids=>`<span class="who">${ids.map(id=>`<span style="background:${byId[id].color}" title="${byId[id].name}">${byId[id].ini}</span>`).join('')}</span>`;
 $('#pgrid').innerHTML=D.projects.map((p,i)=>`<button class="proj rv" data-i="${i}" data-cat="${p.cat}">
   <div class="pt mono"><span>P-0${i+1} // ${p.cat}</span><span>${p.yr}</span></div>
-  <div class="art">${art(p.art,i*311+7)}</div>
+  <div class="art">${projectThumbnail(p,i)}<span class="preview-play" aria-hidden="true">▶</span></div>
   <h3>${p.t}</h3><p>${p.d}</p>
   <div class="pf">${who(p.who)}<span class="go">VIEW CASE â†’</span></div></button>`).join('');
+const pgrid=$('#pgrid');
+if(matchMedia('(hover: hover) and (pointer: fine)').matches){
+  pgrid.addEventListener('pointerover',e=>{
+    const card=e.target.closest('.proj');
+    if(!card||card.contains(e.relatedTarget))return;
+    const p=D.projects[+card.dataset.i],embed=youtubeEmbed(p.video,true),artwork=card.querySelector('.art');
+    if(!embed||artwork.querySelector('iframe'))return;
+    artwork.insertAdjacentHTML('beforeend',`<iframe class="project-preview" src="${embed}" title="${p.t} video preview" allow="autoplay; encrypted-media" tabindex="-1"></iframe>`);
+    card.classList.add('is-previewing');
+  });
+  pgrid.addEventListener('pointerout',e=>{
+    const card=e.target.closest('.proj');
+    if(!card||card.contains(e.relatedTarget))return;
+    card.querySelector('.project-preview')?.remove();
+    card.classList.remove('is-previewing');
+  });
+}
 const cats=['ALL',...new Set(D.projects.map(p=>p.cat))];
 $('#pfilters').innerHTML=cats.map((c,i)=>`<button class="${i?'':'on'}" data-c="${c}">${c}</button>`).join('');
 $('#pfilters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#pfilters button').forEach(x=>x.classList.toggle('on',x===b));
@@ -258,13 +306,16 @@ applySiteData();
 
 /* ---------- drawer ---------- */
 const dr=$('#drawer');
-const closeD=()=>{dr.classList.remove('open');dr.setAttribute('aria-hidden','true')};
+const closeD=()=>{dr.classList.remove('open');dr.setAttribute('aria-hidden','true');dr.querySelector('.d-video iframe')?.remove()};
 $('#pgrid').addEventListener('click',e=>{const b=e.target.closest('.proj');if(!b)return;const i=+b.dataset.i,p=D.projects[i];
-  $('#dBody').innerHTML=`<span class="mono tiny muted">P-0${i+1} // ${p.cat} // ${p.yr}</span><h3 class="d-title" id="dTitle">${p.t}</h3>
-  <div class="d-art">${art(p.art,i*311+7)}</div><p class="d-p">${p.d}</p>
+  const embed=youtubeEmbed(p.video,true);
+  $('#dTitle').textContent=p.t;
+  $('#dBody').innerHTML=`<span class="mono tiny muted">P-0${i+1} // ${p.cat} // ${p.yr}</span>
+  <div class="d-video">${embed?`<iframe src="${embed}" title="${p.t} project video" allow="autoplay; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`:art(p.art,i*311+7)}</div><p class="d-p">${p.d}</p>
   <div class="d-grid">${p.m.map(m=>`<div><span class="mono tiny muted">${m[0]}</span><b>${m[1]}</b></div>`).join('')}</div>
   <span class="mono tiny muted">STACK</span><div class="chips" style="margin:10px 0 24px">${p.stack.map(s=>`<span class="chip">${s}</span>`).join('')}</div>
-  <span class="mono tiny muted">BUILT BY</span><div style="display:flex;flex-direction:column;gap:10px;margin-top:12px">${p.who.map(id=>`<div style="display:flex;align-items:center;gap:12px">${who([id])}<span style="font-stretch:125%;font-weight:600">${byId[id].name}</span><span class="mono tiny muted">${byId[id].role}</span></div>`).join('')}</div>`;
+  <a class="project-github mono" href="${p.github}" target="_blank" rel="noopener noreferrer">VIEW SOURCE ON GITHUB ↗</a>
+  <div class="project-built-by"><span class="mono tiny muted">BUILT BY</span><div class="project-builders">${p.who.map(id=>`<div style="display:flex;align-items:center;gap:12px">${who([id])}<span style="font-stretch:125%;font-weight:600">${byId[id].name}</span><span class="mono tiny muted">${byId[id].role}</span></div>`).join('')}</div></div>`;
   dr.classList.add('open');dr.setAttribute('aria-hidden','false');dr.querySelector('.close').focus()});
 dr.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeD()});
 dr.addEventListener('wheel',e=>e.stopPropagation());

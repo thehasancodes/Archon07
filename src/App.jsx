@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import './Archon.css'
 import './MemberCard.css'
+import './ProjectCards.css'
 
 function App() {
   useEffect(() => {
@@ -170,8 +171,11 @@ function App() {
       <div className="drawer" id="drawer" aria-hidden="true">
         <div className="drawer-bg" data-close />
         <article className="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="dTitle">
-          <button className="close mono" data-close aria-label="Close">CLOSE ✕</button>
-          <div id="dBody" />
+          <header className="drawer-header">
+            <h3 className="d-title" id="dTitle">PROJECT</h3>
+            <button className="close mono" data-close aria-label="Close">CLOSE ✕</button>
+          </header>
+          <div className="drawer-content" id="dBody" />
         </article>
       </div>
     </div>
