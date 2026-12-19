@@ -1,10 +1,9 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import './Archon.css'
 import './MemberCard.css'
 import './ProjectCards.css'
 
 function App() {
-  const [copyMessage, setCopyMessage] = useState('')
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('a07-theme')
@@ -23,30 +22,6 @@ function App() {
       .then(() => loadScript('/app.js'))
       .then(() => loadScript('/three-scenes.js', 'module'))
   }, [])
-
-    function handleInquirySubmit(event) {
-      event.preventDefault()
-
-    const formData = new FormData(event.currentTarget)
-    const recipient = document.getElementById('contactEmail').href.replace(/^mailto:/, '')
-    const subject = encodeURIComponent(`Project inquiry: ${formData.get('projectType')}`)
-    const body = encodeURIComponent(
-      `Project type: ${formData.get('projectType')}\n\nProblem: ${formData.get('problem')}\n\nEmail: ${formData.get('email')}`,
-    )
-
-    window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`
-  }
-
-  async function handleCopyEmail() {
-    const email = document.getElementById('contactEmail').href.replace(/^mailto:/, '')
-
-    try {
-      await navigator.clipboard.writeText(email)
-      setCopyMessage('Email copied')
-    } catch {
-      setCopyMessage('Could not copy the email. Use the email link above.')
-    }
-  }
 
   return (
     <div className="bezel">
@@ -163,7 +138,7 @@ function App() {
                   <span className="mono tiny muted rv">05 // OPEN_CHANNEL</span>
                   <h2 className="disp h-big rv">GOT A HARD<br />PROBLEM?</h2>
                   <p className="lead rv">Tell us what you're building. We usually reply within a day.</p>
-                  {/* <a className="mail rv" id="contactEmail" href="mailto:hello@archon07.dev">hello@archon07.dev <span>↗</span></a> */}
+                  <a className="mail rv" id="contactEmail" href="mailto:hello@archon07.dev">hello@archon07.dev <span>↗</span></a>
                 </div>
                 <div className="ct-r rv">
                   <div className="ct-row mono"><span className="muted">STATUS</span><span><i className="live" /> <span id="contactStatus">TAKING PROJECTS</span></span></div>
@@ -172,32 +147,6 @@ function App() {
                   <div className="ct-row mono"><span className="muted">GITHUB</span><a id="contactGithub" href="https://github.com" target="_blank" rel="noopener noreferrer">@archon07 ↗</a></div>
                   <div className="ct-row mono"><span className="muted">LINKEDIN</span><a id="contactLinkedin" href="https://linkedin.com" target="_blank" rel="noopener noreferrer">/archon07 ↗</a></div>
                 </div>
-                <form className="contact-form rv" onSubmit={handleInquirySubmit}>
-                  <fieldset>
-                    <legend>What kind of project is it?</legend>
-                    <div className="project-options">
-                      {['Web app', 'Mobile app', 'AI / ML', 'Automation', 'Not sure yet'].map((project, index) => (
-                        <label className="project-option" key={project}>
-                          <input type="radio" name="projectType" value={project} required={index === 0} />
-                          <span>{project}</span>
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
-                  <label className="contact-field">
-                    <span>What's the problem?</span>
-                    <textarea name="problem" rows="3" placeholder="Describe it in a few sentences. Rough is fine." required onWheel={(e) => e.stopPropagation()}/>
-                  </label>
-                  <label className="contact-field">
-                    <span>Your email</span>
-                    <input type="email" name="email" placeholder="you@company.com" required />
-                  </label>
-                  <div className="contact-form-actions">
-                    <button className="contact-submit" type="submit">Send to ARCHON/07</button>
-                    <button className="copy-email" type="button" onClick={handleCopyEmail}>Copy contact email</button>
-                    <span className="copy-message" aria-live="polite">{copyMessage}</span>
-                  </div>
-                </form>
               </div>
               <div className="bigmark" aria-hidden="true">ARCHON<span>/</span>07</div>
               <footer className="foot mono tiny">

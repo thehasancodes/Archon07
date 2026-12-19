@@ -275,7 +275,7 @@ $('#pgrid').innerHTML=D.projects.map((p,i)=>`<button class="proj rv" data-i="${i
   <div class="pt mono"><span>P-0${i+1} // ${p.cat}</span><span>${p.yr}</span></div>
   <div class="art">${projectThumbnail(p,i)}<span class="preview-play" aria-hidden="true">▶</span></div>
   <h3>${p.t}</h3><p>${p.d}</p>
-  <div class="pf">${who(p.who)}<span class="go">VIEW CASE â†’</span></div></button>`).join('');
+  <div class="pf">${who(p.who)}<span class="go">VIEW CASE</span></div></button>`).join('');
 const pgrid=$('#pgrid');
 if(matchMedia('(hover: hover) and (pointer: fine)').matches){
   pgrid.addEventListener('pointerover',e=>{
