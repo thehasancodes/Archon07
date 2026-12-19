@@ -550,7 +550,7 @@
   <div class="pt mono"><span>P-0${i + 1} // ${p.cat}</span><span>${p.yr}</span></div>
   <div class="art">${art(p.art, i * 311 + 7)}</div>
   <h3>${p.t}</h3><p>${p.d}</p>
-  <div class="pf">${who(p.who)}<span class="go">VIEW CASE â†’</span></div></button>`,
+  <div class="pf">${who(p.who)}<span class="go">VIEW CASE</span></div></button>`,
     )
     .join("");
   const cats = ["ALL", ...new Set(D.projects.map((p) => p.cat))];

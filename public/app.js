@@ -102,6 +102,7 @@ function go(i,instant){
   i=Math.max(0,Math.min(N-1,i));if(i===cur||busy)return;
   const prev=panels[cur], next=panels[i], dir=i>cur?1:-1;
   next.querySelector('.scroller').scrollTop=dir>0?0:0;
+  if(next.id==='projects')next.querySelector('#pgrid').scrollTop=0;
   next.classList.remove('in');next.classList.add('on');
   setNav(i,instant||cur<0);
   const was=cur;cur=i;
@@ -124,6 +125,9 @@ const atBot=()=>{const s=scr();return s.scrollTop+s.clientHeight>=s.scrollHeight
 const atTop=()=>scr().scrollTop<=1;
 const settled=()=>performance.now()-lastScroll>260;
 const projectGrid=$('#pgrid'),projectIndex=panels.findIndex(p=>p.id==='projects');
+const atScrollBoundary=(element,direction)=>direction>0
+  ?element.scrollTop+element.clientHeight>=element.scrollHeight-2
+  :element.scrollTop<=1;
 projectGrid.addEventListener('scroll',()=>lastScroll=performance.now(),{passive:true});
 
 screen.addEventListener('wheel',e=>{
@@ -133,16 +137,16 @@ screen.addEventListener('wheel',e=>{
   if(cur===projectIndex&&projectGrid.contains(e.target)){
     const direction=Math.sign(e.deltaY);
     if(!direction||Math.abs(e.deltaY)<=2){e.preventDefault();return}
-    const canScroll=direction>0
-      ?projectGrid.scrollTop+projectGrid.clientHeight<projectGrid.scrollHeight-2
-      :projectGrid.scrollTop>1;
-    if(canScroll)return;
-    const sectionScroller=scr();
+    if(!atScrollBoundary(projectGrid,direction))return;
+
+    if(direction>0){
+      e.preventDefault();
+      go(cur+1);
+      return;
+    }
+
     e.preventDefault();
-    const maxScroll=Math.max(0,sectionScroller.scrollHeight-sectionScroller.clientHeight);
-    const nextScroll=Math.max(0,Math.min(maxScroll,sectionScroller.scrollTop+e.deltaY));
-    if(nextScroll!==sectionScroller.scrollTop){sectionScroller.scrollTop=nextScroll;return}
-    if(settled())go(cur+direction);
+    go(cur-1);
     return;
   }
   if(e.deltaY>2&&atBot()&&settled()){e.preventDefault();go(cur+1)}
@@ -272,7 +276,7 @@ $('#pgrid').innerHTML=D.projects.map((p,i)=>`<button class="proj rv" data-i="${i
   <div class="pt mono"><span>P-0${i+1} // ${p.cat}</span><span>${p.yr}</span></div>
   <div class="art">${projectThumbnail(p,i)}<span class="preview-play" aria-hidden="true">▶</span></div>
   <h3>${p.t}</h3><p>${p.d}</p>
-  <div class="pf">${who(p.who)}<span class="go">VIEW CASE â†’</span></div></button>`).join('');
+  <div class="pf">${who(p.who)}<span class="go">VIEW CASE</span></div></button>`).join('');
 const pgrid=$('#pgrid');
 if(matchMedia('(hover: hover) and (pointer: fine)').matches){
   pgrid.addEventListener('pointerover',e=>{
