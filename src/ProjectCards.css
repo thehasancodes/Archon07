@@ -22,7 +22,7 @@
   gap:12px;
   border:1px solid var(--line2);
   border-radius:0;
-  background:color-mix(in srgb,var(--bg2) 76%,transparent);
+  background:color-mix(in srgb,var(--bg) 76%,transparent);
   box-shadow:0 10px 26px rgba(0,0,0,.12);
   overflow:hidden;
   transition:transform .25s ease,border-color .25s ease,background .25s ease,box-shadow .25s ease;
@@ -30,8 +30,8 @@
 .proj:hover,.proj:focus-visible{
   transform:translateY(-4px);
   border-color:var(--acc);
-  background:var(--bg2);
-  box-shadow:0 16px 34px rgba(0,0,0,.24);
+  background:var(--bg);
+  box-shadow:0 16px 34px rgba(5, 228, 16, 0.24);
   outline:none;
 }
 .proj .pt{align-items:center}
