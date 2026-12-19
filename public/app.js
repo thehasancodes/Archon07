@@ -124,6 +124,7 @@ const atTop=()=>scr().scrollTop<=1;
 const settled=()=>performance.now()-lastScroll>260;
 
 screen.addEventListener('wheel',e=>{
+  if(e.target.closest('textarea'))return;
   if(Math.abs(e.deltaY)<Math.abs(e.deltaX))return;
   if(busy){e.preventDefault();return}
   if(e.deltaY>2&&atBot()&&settled()){e.preventDefault();go(cur+1)}
@@ -136,6 +137,7 @@ screen.addEventListener('touchend',e=>{const dy=ty-e.changedTouches[0].clientY,d
   if(dy>0&&tBot)go(cur+1);else if(dy<0&&tTop)go(cur-1)},{passive:true});
 
 addEventListener('keydown',e=>{
+  if(e.target.closest('input, textarea, select, button, [contenteditable="true"]'))return;
   if($('#drawer').classList.contains('open'))return;
   if(['ArrowDown','PageDown',' '].includes(e.key)){if(atBot()){e.preventDefault();go(cur+1)}}
   else if(['ArrowUp','PageUp'].includes(e.key)){if(atTop()){e.preventDefault();go(cur-1)}}
@@ -247,7 +249,7 @@ $('#pfilters').addEventListener('click',e=>{const b=e.target.closest('button');i
 /* ---------- site contact data ---------- */
 function applySiteData(){
   const email=$('#contactEmail');
-  if(site.email){email.href=`mailto:${site.email}`;email.innerHTML=`${site.email} <span>↗</span>`}
+  if(site.email&&email){email.href=`mailto:${site.email}`;email.innerHTML=`${site.email} <span>↗</span>`}
   const rows={'#contactStatus':site.status,'#contactLocation':site.location,'#contactResponse':site.response};
   Object.entries(rows).forEach(([selector,value])=>{if(value)$(selector).textContent=value});
   [['#contactGithub',site.github],['#contactLinkedin',site.linkedin]].forEach(([selector,item])=>{

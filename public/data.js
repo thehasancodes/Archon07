@@ -2,7 +2,7 @@
 // Put local images in public/images/ and reference them as /images/file-name.jpg.
 window.U04 = {
   site: {
-    email: "demo@archon07.dev",
+    email: "hello@archon07.dev",
     orbitColors: ["#ff8a00", "#00c2ff", "#7c3aed", "#18b67a"],
     status: "TAKING PROJECTS",
     location: "INDIA // REMOTE",

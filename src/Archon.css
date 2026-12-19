@@ -219,6 +219,26 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .ct-r{display:flex;flex-direction:column;justify-content:flex-end;border-left:1px solid var(--line)}
 .ct-row{display:flex;justify-content:space-between;gap:16px;padding:18px 22px;border-top:1px solid var(--line);font-size:12px}
 .ct-row a:hover{color:var(--acc)}
+.contact-form{grid-column:1/-1;margin-top:8px;max-width:760px}
+.contact-form fieldset{border:0}
+.contact-form legend,.contact-field>span{display:block;font-size:14px;font-weight:600;margin-bottom:12px}
+.project-options{display:flex;flex-wrap:wrap;gap:8px}
+.project-option{position:relative}
+.project-option input{position:absolute;width:1px;height:1px;opacity:0}
+.project-option span{display:block;border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;transition:background .2s,color .2s}
+.project-option input:checked+span{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.project-option input:focus-visible+span{outline:2px solid var(--ink);outline-offset:3px}
+.contact-field{display:block;margin-top:24px}
+.contact-field textarea,.contact-field input{width:100%;border:0;border-bottom:1px solid var(--line2);border-radius:0;background:transparent;color:var(--ink);font:inherit;padding:12px 0;outline:none}
+.contact-field textarea{min-height:84px;resize:none;overflow-y: auto;scrollbar-width: none;overscroll-behavior: contain}
+.contact-field textarea::-webkit-scrollbar{display:none}
+.contact-field textarea::placeholder,.contact-field input::placeholder{color:var(--mut)}
+.contact-field textarea:focus,.contact-field input:focus{border-bottom-color:var(--acc)}
+.contact-form-actions{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:22px}
+.contact-submit{background:var(--acc);color:var(--bg);padding:14px 22px;font-weight:600}
+.contact-submit:hover{filter:brightness(.92)}
+.copy-email{font:inherit;text-decoration:underline;text-underline-offset:3px}
+.copy-message{font-size:12px;color:var(--mut)}
 .bigmark{font-stretch:62%;font-weight:200;font-size:clamp(70px,19vw,330px);line-height:.8;letter-spacing:-.02em;margin-top:auto;padding-top:30px;white-space:nowrap;text-align:right}
 .foot{display:flex;justify-content:space-between;gap:20px;padding:18px 0 0;border-top:1px solid var(--line);margin-top:14px;flex-wrap:wrap}
 
