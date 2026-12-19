@@ -92,7 +92,7 @@ function setNav(i,instant){
   ntab.style.top=(i*STEP)+'px';
   const lbl=panels[i].dataset.label;
   if(instant){ntabLbl.textContent=lbl}else{ntabLbl.classList.remove('sw');void ntabLbl.offsetWidth;ntabLbl.classList.add('sw');setTimeout(()=>ntabLbl.textContent=lbl,280)}
-  idx.textContent=`${String(i+1).padStart(2,'0')} / ${String(N).padStart(2,'0')} â€” ${lbl}`;
+  idx.textContent=`${String(i+1).padStart(2,'0')} / ${String(N).padStart(2,'0')} ${lbl}`;
   hfill.style.width=((i+1)/N*100)+'%';
   history.replaceState(null,'','#'+panels[i].id);
 }
