@@ -99,7 +99,7 @@ function App() {
                     <div className="stats">
                       <div><b className="disp-n" data-count="4">00</b><span className="mono tiny muted">ENGINEERS</span></div>
                       <div><b className="disp-n" data-count="28">00</b><span className="mono tiny muted">TECHNOLOGIES</span></div>
-                      <div><b className="disp-n" data-count="6">00</b><span className="mono tiny muted">BUILDS</span></div>
+                      <div><b className="disp-n" id="buildsCount" data-count="0">00</b><span className="mono tiny muted">BUILDS</span></div>
                     </div>
                     <a href="#team" className="cta"><span className="arrow">↓</span><span className="mono">MEET THE TEAM</span></a>
                   </div>

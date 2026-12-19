@@ -1,5 +1,6 @@
 (function(){
 const D = window.U04, $ = s=>document.querySelector(s), $$ = s=>[...document.querySelectorAll(s)];
+$('#buildsCount').dataset.count = D.projects.length;
 const byId = Object.fromEntries(D.members.map(m=>[m.id,m]));
 const site = D.site || {};
 const css = n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
