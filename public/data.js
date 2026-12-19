@@ -45,7 +45,8 @@ window.U04 = {
       email: "junevenkharkongor06@gmail.com",
       links: {
         github: "https://github.com/maestroJoe",
-        linkedin: "https://www.linkedin.com/in/junevenson-mark-kharkongor-09752832a/",
+        linkedin:
+          "https://www.linkedin.com/in/junevenson-mark-kharkongor-09752832a/",
         website: "https://your-site.com",
       },
       bio: "Backend developer building reliable systems, robust APIs, and intelligent AI-powered solutions. Focused on clean code, smart engineering, and getting things done.",
@@ -130,15 +131,23 @@ window.U04 = {
     ["OpenAI API", "AI", ["meh"]],
     ["React Native", "Mobile", ["meh", "sou"]],
   ],
-  
+
   projects: [
     {
       t: "ProjectExpo",
       cat: "WEB",
       yr: "2026",
+      video: "https://youtu.be/o0z2Trcm9vY?si=HIC7zH72WM2Lk0V8",
+      github: "https://github.com/thehasancodes/theskilltracker.git",
       who: ["meh", "jun", "sou", "kap"],
       d: "A project showcase website where students can upload their work, share ideas, and explore projects from their peers.",
-      stack: ["Express API", "PostgreSQL migrations", "Docker Compose sevices", "workers", "vite/React frontend"],
+      stack: [
+        "Express API",
+        "PostgreSQL migrations",
+        "Docker Compose sevices",
+        "workers",
+        "vite/React frontend",
+      ],
       m: [
         ["EVENTS / SEC", "120K"],
         ["P95 LATENCY", "38MS"],
@@ -149,6 +158,8 @@ window.U04 = {
       t: "TimeGen",
       cat: "WEB",
       yr: "2026",
+      video: "https://youtu.be/o0z2Trcm9vY?si=HIC7zH72WM2Lk0V8",
+      github: "https://github.com/thehasancodes/theskilltracker.git",
       who: ["meh", "jun"],
       d: "A powerful timetable generator that creates schedules with dynamic class allocation.",
       stack: [
@@ -175,7 +186,9 @@ window.U04 = {
       t: "TheSkillTracker",
       cat: "MOBILE",
       yr: "2025",
-      who: ["meh","jun","sou"],
+      who: ["meh", "jun", "sou"],
+      video: "https://youtu.be/o0z2Trcm9vY?si=HIC7zH72WM2Lk0V8",
+      github: "https://github.com/thehasancodes/theskilltracker.git",
       d: "A skill-building platform where students learn DSA, solve coding challenges, and build real-world projects.",
       stack: ["Native/Frontend", "Tailwind CSS", "API"],
       m: [
@@ -188,6 +201,8 @@ window.U04 = {
       t: "Archon07",
       cat: "WEB",
       yr: "2025",
+      video: "https://youtu.be/o0z2Trcm9vY?si=HIC7zH72WM2Lk0V8",
+      github: "https://github.com/thehasancodes/theskilltracker.git",
       who: ["meh", "jun", "sou", "kap"],
       d: "A portfolio website for Team Archon, showcasing our members, projects, and skills.",
       stack: ["Vite/Frontend", "Tailwind CSS"],

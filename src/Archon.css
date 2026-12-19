@@ -206,7 +206,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .proj p{font-size:14px;line-height:1.5;color:var(--mut)}
 .proj .pf{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .proj .go{font-family:var(--f-mono);font-size:11px;letter-spacing:.06em;white-space:nowrap}
-.proj:hover .go{color:var(--acc)}
+.proj:hover .go{color:#14b97a}
 .proj.hide{display:none}
 .who{display:flex}
 .who span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-family:var(--f-mono);font-size:9.5px;border:1px solid var(--bg);margin-left:-6px;color:#fff}
